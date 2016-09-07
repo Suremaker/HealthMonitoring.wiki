@@ -34,4 +34,8 @@ The **endpoint metadata** allows to describe the endpoint with some additional i
 * **Name** - an endpoint name suggesting what endpoint is doing within the group (like 'API', 'Service', 'LoadBalancer', etc.),
 * **Tags** - a list of short tags that can be used for further filtering (it can be owning team initials etc.).
 
-### Endpoint status
+### Endpoint health
+
+For each monitored endpoint, a following data is collected by Health Monitor:
+* Status - an endpoint health status (described below),
+* LastCheckUtc - the 
