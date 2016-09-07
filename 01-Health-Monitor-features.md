@@ -40,7 +40,7 @@ For each monitored endpoint, a following data is collected by Health Monitor:
 * Status - an endpoint health status (described below),
 * LastCheckUtc - time when endpoint was checked last time (UTC),
 * LastResponseTime - the endpoint response time, collected on last check,
-* Details - a key-value pair dictionary of details collected on last check (it may be the details returned by endpoint or error details)
+* Details - a key-value pair dictionary of details collected on last check (it may be the details returned by endpoint if given monitor type supports it or error details)
 
 ### Endpoint health status
 
@@ -49,8 +49,21 @@ The monitored endpoint can have one of the following statuses:
 * `healthy` - endpoint is working and does it well :),
 * `unhealthy` - endpoint is working but it faces issues such as long response time,
 * `faulty` - it is not possible to contact the endpoint or endpoint is malfunctioned,
-* `timedout` - it was not possible to retrieve endpoint status on time (the next time Health Monitor will try to retrieve the status, the timeout would be extended, but when tiemout again, the status would be changed to `faulty`),
+* `timedout` - it was not possible to retrieve endpoint status on time (the next time Health Monitor will try to retrieve the status, the timeout would be extended, but when timeout again, the status would be changed to `faulty`),
 * `notexists` - Health Monitor tried to check the health of the endpoint, but it does not exists,
 * `offline` - endpoint is offline.
 
-    
+### Endpoint monitoring
+
+The endpoint health check is performed periodically (with configurable time intervals).
+Each time the health is checked, a data described in [Endpoint health](#Endpoint health) section is collected.
+
+The health monitor has configured timeouts for health retrieval:
+* ShortTimeOut
+* FailureTimeOut
+
+For the endpoints that was not causing timeouts, the `ShortTimeOut` timeout would be used first, and if reached, the health status of the endpoint would be changed to `timedout`, indicating that something potentially bad is happening with the endpoint.
+
+The next time the endpoint would be checked a `FailureTimeOut` timeout would be used, and if endpoint would manage to response within that time, it's status would be set to `unhealthy` or `healthy` (depending on the response time). If endpoint will not manage to respond, the `faulty` status would be reported after the `FailureTimeOut`.
+
+The `FailureTimeOut` timeout would be used for the consecutive checks as well, unless `healthy` status is reported - in such situation `ShortTimeOut` would be used for the next checks.
