@@ -38,4 +38,19 @@ The **endpoint metadata** allows to describe the endpoint with some additional i
 
 For each monitored endpoint, a following data is collected by Health Monitor:
 * Status - an endpoint health status (described below),
-* LastCheckUtc - the 
+* LastCheckUtc - time when endpoint was checked last time (UTC),
+* LastResponseTime - the endpoint response time, collected on last check,
+* Details - a key-value pair dictionary of details collected on last check (it may be the details returned by endpoint or error details)
+
+### Endpoint health status
+
+The monitored endpoint can have one of the following statuses:
+* `notrun` - endpoint is registered in Health Monitor but it's health has not been checked yet,
+* `healthy` - endpoint is working and does it well :),
+* `unhealthy` - endpoint is working but it faces issues such as long response time,
+* `faulty` - it is not possible to contact the endpoint or endpoint is malfunctioned,
+* `timedout` - it was not possible to retrieve endpoint status on time (the next time Health Monitor will try to retrieve the status, the timeout would be extended, but when tiemout again, the status would be changed to `faulty`),
+* `notexists` - Health Monitor tried to check the health of the endpoint, but it does not exists,
+* `offline` - endpoint is offline.
+
+    
