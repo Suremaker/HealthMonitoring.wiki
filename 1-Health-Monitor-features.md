@@ -13,5 +13,6 @@ Health Monitor offers a following features:
 * [endpoint registration](1.2-Endpoint-registration) with grouping and tagging capability,
 * [web interface](1.3-Health-monitoring-web-interface) with dashboard, allowing to see the current state of monitored endpoints,
 * self describing [Web API](1.3-Health-monitoring-web-interface#swagger-api-documentation-page) for registering and managing endpoints that should be monitored,
-* set of [monitor plugins](1.4-Monitor-plugins) allowing to monitor endpoints health via various protocols.
+* set of [monitor plugins](1.4-Monitor-plugins) allowing to monitor endpoints health via various protocols,
+* [data persistence](1.5-Data-persistence).
 
