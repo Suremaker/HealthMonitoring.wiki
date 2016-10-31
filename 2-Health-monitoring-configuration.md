@@ -18,6 +18,12 @@ The Health Monitoring can be configured in **HealthMonitoring.SelfHost.exe.confi
   <add key="Throttling.http.json" value="10" />
   <add key="Throttling.http" value="10" />
 </appSettings>
+<accessConfiguration>
+    <add key="MonitorId" value="00000000-0000-0000-0000-000000000000" />
+    <add key="MonitorPassword" value="change_me" />
+    <add key="AdminId" value="11111111-1111-1111-1111-111111111111" />
+    <add key="AdminPassword" value="change me" />
+</accessConfiguration>
 ```
 
 The meaning of the config values is as follows:
@@ -34,6 +40,8 @@ Monitor.ShortTimeOut|Time after which health check will be cancelled and mapped 
 Monitor.FailureTimeOut|Time after which health check will be cancelled and mapped to `Faulty`.| 00:00:20
 Monitor.StatsHistoryMaxAge|Maximum time to store the health history|7.00:00:00
 Throttling.[MONITOR_TYPE]|Throttling specified for given monitor type, i.e. how many checks given monitor can do at the same time. If reached, others will wait for their turn|Unlimited for all monitor types
+MonitorId and MonitorPassword|Basic authentication credentials of HealthMonitoring.Monitors service|no default, required
+AdminId and AdminPassword|Administrative basic authentication credentials for API|no default, required
 
 The current Health Monitoring configuration can be retrieved with API call: `GET http://localhost:9000/api/config`
 
@@ -45,6 +53,10 @@ The Monitor process specific settings can be configured in **HealthMonitoring.Mo
 <appSettings>
   <add key="HealthMonitoringUrl" value="http://localhost:9000/" />
 </appSettings>
+<accessConfiguration>
+  <add key="MonitorId" value="00000000-0000-0000-0000-000000000000" />
+  <add key="MonitorPassword" value="change_me" />
+</accessConfiguration>
 ```
 
 Name|Meaning|Value if not specified
@@ -54,5 +66,6 @@ DataExchangeConfig.OutgoingQueueMaxCapacity|Maximum number of collected endpoint
 DataExchangeConfig.ExchangeOutBucketSize|Maximum number of health statuses that is sent to API at given time.|64
 DataExchangeConfig.UploadRetryInterval|Interval between upload retry as well as maximal time how long exchange bucket will be collected|00:00:05
 DataExchangeConfig.EndpointChangeQueryInterval|Interval how often monitor will download endpoint definitions from API.|00:01:00
+MonitorId and MonitorPassword|Basic authentication credentials for HealthMonitor API. Should be the same as in HealthMonitoring.SelfHost.exe.config|no default, required
 
 Please note that any monitor implementation specific settings have to be specified here as well, like Nsb licences or nsb rabbitmq connection strings.
