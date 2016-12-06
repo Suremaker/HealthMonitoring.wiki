@@ -66,6 +66,7 @@ DataExchangeConfig.OutgoingQueueMaxCapacity|Maximum number of collected endpoint
 DataExchangeConfig.ExchangeOutBucketSize|Maximum number of health statuses that is sent to API at given time.|64
 DataExchangeConfig.UploadRetryInterval|Interval between upload retry as well as maximal time how long exchange bucket will be collected|00:00:05
 DataExchangeConfig.EndpointChangeQueryInterval|Interval how often monitor will download endpoint definitions from API.|00:01:00
+DataExchangeConfig.MonitorTag|Monitor tag used to monitor only endpoints with same monitor tag value.|if not specified, `default` value would be used.
 MonitorId and MonitorPassword|Basic authentication credentials for HealthMonitor API. Should be the same as in HealthMonitoring.SelfHost.exe.config|no default, required
 
 Please note that any monitor implementation specific settings have to be specified here as well, like Nsb licences or nsb rabbitmq connection strings.
